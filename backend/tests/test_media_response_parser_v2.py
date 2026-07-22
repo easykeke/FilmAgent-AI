@@ -26,6 +26,11 @@ def test_v2_parser_accepts_nested_base64_content(tmp_path):
     assert output.read_bytes() == b"audio"
 
 
+def test_v2_parser_decodes_minimax_data_audio_hex(tmp_path):
+    output = Path(tmp_path) / "audio.mp3"
+    write_response_audio(response({"data": {"audio": b"audio".hex()}, "base_resp": {"status_code": 0, "status_msg": "success"}}), output, "key")
+    assert output.read_bytes() == b"audio"
+
 def test_v2_parser_does_not_mistake_request_id_for_audio(tmp_path):
     with pytest.raises(MediaGenerationError, match=r"response shape: \{request_id,status\}"):
         write_response_audio(response({"request_id": "masked", "status": "success"}), Path(tmp_path) / "audio.mp3", "key")

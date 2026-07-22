@@ -49,8 +49,6 @@ def test_music_request_uses_minimax_instrumental_contract(monkeypatch, tmp_path)
         "model": "music-2.6",
         "prompt": "restrained cinematic music",
         "is_instrumental": True,
-        "stream": False,
-        "output_format": "url",
+        "output_format": "hex",
         "audio_setting": {"format": "mp3", "sample_rate": 44100, "bitrate": 256000},
-        "aigc_watermark": False,
     }]
