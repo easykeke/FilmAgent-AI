@@ -69,7 +69,7 @@ def _provider_error(payload: object) -> str | None:
         return None
     base = payload.get("base_resp") or payload.get("error")
     if isinstance(base, dict):
-        parts = [base.get(key) for key in ("status_code", "code", "status_message", "message", "msg", "error_message")]
+        parts = [base.get(key) for key in ("status_code", "code", "status_msg", "status_message", "message", "msg", "error_message")]
         detail = " ".join(str(part) for part in parts if part not in (None, ""))
         return detail or None
     if isinstance(base, str) and base.strip():

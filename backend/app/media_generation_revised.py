@@ -241,7 +241,20 @@ def generate_matched_music(prompt: str, duration_seconds: float, api_key: str, o
     output_path = output_dir / f"auto-music-{uuid.uuid4().hex}.m4a"
     with tempfile.TemporaryDirectory(prefix="filmagent-music-", dir=output_dir) as temp_dir:
         raw_path = Path(temp_dir) / "generated-music.bin"
-        _request_audio(MUSIC_ENDPOINT, {"model": MUSIC_MODEL, "prompt": prompt, "duration": min(60, max(10, round(target_duration))), "output_format": "audio"}, api_key, raw_path)
+        _request_audio(
+            MUSIC_ENDPOINT,
+            {
+                "model": MUSIC_MODEL,
+                "prompt": prompt,
+                "is_instrumental": True,
+                "stream": False,
+                "output_format": "url",
+                "audio_setting": {"format": "mp3", "sample_rate": 44100, "bitrate": 256000},
+                "aigc_watermark": False,
+            },
+            api_key,
+            raw_path,
+        )
         _run([
             FFMPEG_BIN, "-hide_banner", "-loglevel", "error", "-y", "-stream_loop", "-1", "-i", str(raw_path),
             "-t", f"{target_duration:.3f}", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", str(output_path),

@@ -32,6 +32,6 @@ def test_v2_parser_does_not_mistake_request_id_for_audio(tmp_path):
 
 
 def test_v2_parser_includes_safe_provider_error_detail(tmp_path):
-    payload = {"data": {}, "extra_info": {}, "trace_id": "masked", "base_resp": {"status_code": 400, "message": "invalid voice setting"}}
-    with pytest.raises(MediaGenerationError, match=r"provider detail: 400 invalid voice setting"):
+    payload = {"data": {}, "extra_info": {}, "trace_id": "masked", "base_resp": {"status_code": 2013, "status_msg": "invalid output_format"}}
+    with pytest.raises(MediaGenerationError, match=r"provider detail: 2013 invalid output_format"):
         write_response_audio(response(payload), Path(tmp_path) / "audio.mp3", "key")
