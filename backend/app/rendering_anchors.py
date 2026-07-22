@@ -20,7 +20,7 @@ class RenderResult:
 
 def _run(arguments: list[str], timeout: int = 3600) -> None:
     try:
-        result = subprocess.run(arguments, capture_output=True, text=True, timeout=timeout, check=False)
+        result = subprocess.run(arguments, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, check=False)
     except FileNotFoundError as exc:
         raise RoughCutError("FFmpeg is not available") from exc
     except subprocess.TimeoutExpired as exc:

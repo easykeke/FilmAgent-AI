@@ -40,6 +40,8 @@ def inspect_video(path: Path) -> VideoMetadata:
             [FFPROBE_BIN, "-v", "error", "-show_entries", "format=duration", "-show_streams", "-of", "json", str(path)],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=30,
             check=False,
         )
@@ -58,7 +60,7 @@ def inspect_video(path: Path) -> VideoMetadata:
     if not command_available(FFMPEG_BIN):
         return VideoMetadata()
     try:
-        result = subprocess.run([FFMPEG_BIN, "-hide_banner", "-i", str(path)], capture_output=True, text=True, timeout=30, check=False)
+        result = subprocess.run([FFMPEG_BIN, "-hide_banner", "-i", str(path)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30, check=False)
     except (FileNotFoundError, subprocess.TimeoutExpired):
         return VideoMetadata()
     duration_match = re.search(r"Duration:\s*(\d{2}):(\d{2}):(\d{2}[.,]\d+)", result.stderr)
@@ -95,7 +97,7 @@ def clip_specs_from_matches(matches: list[dict], duration_seconds: float | None)
 
 def _run_ffmpeg(arguments: list[str]) -> None:
     try:
-        result = subprocess.run(arguments, capture_output=True, text=True, timeout=1800, check=False)
+        result = subprocess.run(arguments, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800, check=False)
     except FileNotFoundError as exc:
         raise RoughCutError("未找到 FFmpeg。请安装 FFmpeg 或设置 FFMPEG_BIN 为 ffmpeg.exe 的绝对路径") from exc
     except subprocess.TimeoutExpired as exc:
