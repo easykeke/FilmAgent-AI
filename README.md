@@ -57,7 +57,7 @@ The launcher chooses unused local ports, starts the FastAPI and Next.js services
 
 默认使用 OpenAI 兼容接口，默认目标为：
 
-- Base URL：`https://api.moreai.cloud/v1`
+- Base URL：`https://XXXXXXXX/v1`
 - 模型：`MiniMax-M3`
 
 打开工作台的“模型设置”填写 Base URL、模型和 API Key。配置密钥前需要生成并写入 `.env`：
